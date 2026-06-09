@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>To-Do List</title>
+<style>
+body{font-family:Arial;background:#e3f2fd;display:flex;justify-content:center;padding-top:50px}
+.container{background:white;padding:20px;border-radius:10px;box-shadow:0 4px 8px rgba(0,0,0,0.1);width:350px}
+h2{text-align:center;color:#1976d2}
+input{width:68%;padding:10px;border:1px solid #ddd;border-radius:4px}
+button{padding:10px 15px;background:#1976d2;color:white;border:none;border-radius:4px;cursor:pointer}
+button:hover{background:#1565c0}
+ul{list-style:none;padding:0} li{padding:10px;margin:5px 0;background:#f5f5f5;border-radius:4px;cursor:pointer}
+li.done{text-decoration:line-through;background:#c8e6c9;color:#555}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>My To-Do List</h2>
+<input id="task" placeholder="Enter task"><button onclick="addTask()">Add</button>
+<ul id="list"></ul>
+</div>
+<script>
+function addTask(){
+let task=document.getElementById('task');
+if(task.value==='')return;
+let li=document.createElement('li');
+li.textContent=task.value;
+li.onclick=()=>li.classList.toggle('done');
+document.getElementById('list').appendChild(li);
+task.value='';
+}
+</script>
+</body>
+</html>
